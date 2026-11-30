@@ -9,6 +9,7 @@ import { SiteFrame } from "@/components/site/SiteFrame";
 import { TopperPdfFrame } from "@/components/site/TopperPdfFrame";
 import { Avatar } from "@/components/ui";
 import { getAbout, getFeatures, getHero, getMethods, getPrograms, getTopperPdfs, activeBanners } from "@/lib/content";
+import type { Program } from "@/lib/defaults";
 import { prisma } from "@/lib/prisma";
 import { publicNoticeWhere } from "@/lib/visibility";
 import { ShieldCheck } from "lucide-react";
@@ -21,6 +22,36 @@ const stats = [
 ];
 
 const programmeBadges = ["Most Popular", "Science", "Science"] as const;
+
+function isUnifiedStandard(title: string) {
+  const value = title.toLowerCase();
+  if (value.includes("pcm")) return false;
+  return value.includes("pcb") || (/6/.test(value) && !value.includes("11") && !value.includes("12"));
+}
+
+function ProgrammeCard({ program, index }: { program: Program; index: number }) {
+  return (
+    <article className="relative flex h-full flex-col rounded-[1.6rem] bg-white p-6 text-plum">
+      <span className="absolute -top-3 left-6 rounded-full bg-plum px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-white">
+        {programmeBadges[index] || program.board}
+      </span>
+      <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-orange">{program.board}</p>
+      <h3 className="mt-2 text-2xl font-semibold">{program.title}</h3>
+      <p className="mt-3 text-sm leading-6 text-slate-600">{program.blurb}</p>
+      <ul className="mt-4 grid gap-1 text-sm text-plum">
+        {program.subjects.map((subject) => (
+          <li key={subject}>• {subject}</li>
+        ))}
+      </ul>
+      <a className="btn-primary mt-6" href={program.enquire}>
+        Enquire Now →
+      </a>
+      <a className="mt-3 text-center text-sm font-semibold text-plum/70 hover:text-plum" href="/academics">
+        Know more →
+      </a>
+    </article>
+  );
+}
 
 export default async function HomePage() {
   const [hero, about, programs, features, methods, banners, toppersPdfs, faculty, notices] = await Promise.all([
@@ -43,6 +74,8 @@ export default async function HomePage() {
       take: 3,
     }),
   ]);
+  const unifiedPrograms = programs.filter((program) => isUnifiedStandard(program.title));
+  const otherPrograms = programs.filter((program) => !isUnifiedStandard(program.title));
 
   return (
     <SiteFrame>
@@ -100,7 +133,7 @@ export default async function HomePage() {
           </div>
         </div>
         <div className="relative z-10 mx-auto -mb-8 max-w-6xl px-4">
-          <div className="grid overflow-hidden rounded-[1.75rem] bg-[#3a0d58] shadow-[0_24px_60px_-28px_rgba(0,0,0,0.55)] sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid overflow-hidden rounded-[1.75rem] bg-navy shadow-[0_24px_60px_-28px_rgba(0,0,0,0.55)] sm:grid-cols-2 lg:grid-cols-4">
             {stats.map((stat, index) => (
               <div key={stat.label} className={`px-6 py-7 text-center ${index ? "border-t border-white/10 sm:border-t-0 sm:border-l" : ""}`}>
                 <p className="text-3xl font-semibold text-white">{stat.value}</p>
@@ -126,30 +159,27 @@ export default async function HomePage() {
               View All Programmes →
             </a>
           </Reveal>
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
-            {programs.map((program, index) => (
-              <Reveal key={program.title} delay={index * 0.08}>
-                <article className="relative flex h-full flex-col rounded-[1.6rem] bg-white p-6 text-plum">
-                  <span className="absolute -top-3 left-6 rounded-full bg-plum px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-white">
-                    {programmeBadges[index] || program.board}
-                  </span>
-                  <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-orange">{program.board}</p>
-                  <h3 className="mt-2 text-2xl font-semibold">{program.title}</h3>
-                  <p className="mt-3 text-sm leading-6 text-slate-600">{program.blurb}</p>
-                  <ul className="mt-4 grid gap-1 text-sm text-plum">
-                    {program.subjects.map((subject) => (
-                      <li key={subject}>• {subject}</li>
-                    ))}
-                  </ul>
-                  <a className="btn-primary mt-6" href={program.enquire}>
-                    Enquire Now →
-                  </a>
-                  <a className="mt-3 text-center text-sm font-semibold text-plum/70 hover:text-plum" href="/academics">
-                    Know more →
-                  </a>
-                </article>
-              </Reveal>
-            ))}
+          <div className="mt-8 grid gap-4">
+            {unifiedPrograms.length ? (
+              <div className="rounded-[1.75rem] border border-white/15 bg-white/10 p-4 md:p-5">
+                <div className="grid gap-4 md:grid-cols-2">
+                  {unifiedPrograms.map((program) => (
+                    <Reveal key={program.title} delay={programs.indexOf(program) * 0.08}>
+                      <ProgrammeCard program={program} index={programs.indexOf(program)} />
+                    </Reveal>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+            {otherPrograms.length ? (
+              <div className={`grid gap-4 ${otherPrograms.length > 1 ? "md:grid-cols-3" : ""}`}>
+                {otherPrograms.map((program) => (
+                  <Reveal key={program.title} delay={programs.indexOf(program) * 0.08}>
+                    <ProgrammeCard program={program} index={programs.indexOf(program)} />
+                  </Reveal>
+                ))}
+              </div>
+            ) : null}
           </div>
         </div>
       </section>
@@ -215,7 +245,7 @@ export default async function HomePage() {
         </ol>
       </section>
 
-      <section className="bg-[#140422] py-16 text-white">
+      <section className="bg-navy py-16 text-white">
         <div className="mx-auto max-w-6xl px-4">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>

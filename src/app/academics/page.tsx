@@ -2,25 +2,42 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/site/PageHero";
 import { SiteFrame } from "@/components/site/SiteFrame";
 import { getFeatures, getMethods, getPrograms } from "@/lib/content";
+import type { Program } from "@/lib/defaults";
+
+function isUnifiedStandard(title: string) {
+  const value = title.toLowerCase();
+  if (value.includes("pcm")) return false;
+  return value.includes("pcb") || (/6/.test(value) && !value.includes("11") && !value.includes("12"));
+}
 
 export const metadata: Metadata = { title: "Academics" };
 
 export default async function AcademicsPage() {
   const [programs, features, methods] = await Promise.all([getPrograms(), getFeatures(), getMethods()]);
+  const unifiedPrograms = programs.filter((program) => isUnifiedStandard(program.title));
+  const otherPrograms = programs.filter((program) => !isUnifiedStandard(program.title));
+  const programCard = (program: Program) => (
+    <article key={program.title} className="rounded-[1.6rem] bg-white p-6 text-plum">
+      <p className="text-xs font-semibold uppercase tracking-wider text-orange">{program.board}</p>
+      <h2 className="mt-2 text-2xl font-semibold">{program.title}</h2>
+      <p className="mt-3 text-sm leading-6 text-slate-600">{program.blurb}</p>
+      <ul className="mt-4 grid gap-1 text-sm text-plum">{program.subjects.map((subject) => <li key={subject}>• {subject}</li>)}</ul>
+      <a className="btn-primary mt-5" href={program.enquire}>Enquire Now →</a>
+    </article>
+  );
   return (
     <SiteFrame>
       <PageHero eyebrow="GSEB & CBSE" title="Personal group tuition from Standard 6 to 12." text="English-medium teaching for school standards, and PCM or PCB science for Standards 11 and 12. These pages describe the institute. Nothing here is sold online." />
       <section className="bg-plum py-14 text-white">
-        <div className="mx-auto grid max-w-6xl gap-4 px-4 md:grid-cols-3">
-        {programs.map((program) => (
-          <article key={program.title} className="rounded-[1.6rem] bg-white p-6 text-plum">
-            <p className="text-xs font-semibold uppercase tracking-wider text-orange">{program.board}</p>
-            <h2 className="mt-2 text-2xl font-semibold">{program.title}</h2>
-            <p className="mt-3 text-sm leading-6 text-slate-600">{program.blurb}</p>
-            <ul className="mt-4 grid gap-1 text-sm text-plum">{program.subjects.map((subject) => <li key={subject}>• {subject}</li>)}</ul>
-            <a className="btn-primary mt-5" href={program.enquire}>Enquire Now →</a>
-          </article>
-        ))}
+        <div className="mx-auto grid max-w-6xl gap-4 px-4">
+          {unifiedPrograms.length ? (
+            <div className="rounded-[1.75rem] border border-white/15 bg-white/10 p-4 md:p-5">
+              <div className="grid gap-4 md:grid-cols-2">{unifiedPrograms.map(programCard)}</div>
+            </div>
+          ) : null}
+          {otherPrograms.length ? (
+            <div className={`grid gap-4 ${otherPrograms.length > 1 ? "md:grid-cols-3" : ""}`}>{otherPrograms.map(programCard)}</div>
+          ) : null}
         </div>
       </section>
       <section className="bg-white py-12">

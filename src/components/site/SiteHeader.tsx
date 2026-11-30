@@ -31,10 +31,10 @@ export function SiteHeader({ logo }: { logo: string }) {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-plum/5 bg-white/90 shadow-[0_10px_40px_-28px_rgba(43,11,69,0.45)] backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-plum/5 bg-white/90 shadow-[0_10px_40px_-28px_rgba(11,44,90,0.28)] backdrop-blur-xl">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
         <a href="/" className="flex items-center gap-3">
-          <img src={logo} alt="" className="h-11 w-11 rounded-2xl object-cover" />
+          <img src={logo} alt="" className="h-16 w-16 rounded-2xl object-cover sm:h-20 sm:w-20" />
           <span>
             <span className="block text-lg font-semibold leading-none text-plum">Vinayak Tutorials</span>
             <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-orange">Since 2003 · Anand</span>

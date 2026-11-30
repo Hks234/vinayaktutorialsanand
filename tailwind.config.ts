@@ -5,21 +5,21 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        royal: "#6B21A8",
-        navy: "#1A0630",
-        plum: "#2B0B45",
-        grape: "#3D1058",
-        blush: "#FFD4A8",
-        hot: "#FF8A00",
-        orange: "#FF8A00",
-        ice: "#F7F4FB",
+        royal: "#1BA3E0",
+        navy: "#0B2C5A",
+        plum: "#0B2C5A",
+        grape: "#163E73",
+        blush: "#FDE8E8",
+        hot: "#D61F26",
+        orange: "#D61F26",
+        ice: "#EAF6FC",
       },
       fontFamily: {
         sans: ["var(--font-outfit)", "ui-sans-serif", "system-ui", "sans-serif"],
         serif: ["var(--font-outfit)", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       boxShadow: {
-        card: "0 24px 60px -32px rgba(43, 11, 69, 0.38)",
+        card: "0 24px 60px -32px rgba(11, 44, 90, 0.28)",
       },
     },
   },

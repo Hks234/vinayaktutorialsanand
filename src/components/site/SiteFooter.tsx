@@ -23,7 +23,7 @@ export function SiteFooter({
   logo: string;
 }) {
   return (
-    <footer className="relative overflow-hidden bg-[#140422] text-white">
+    <footer className="relative overflow-hidden bg-navy text-white">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-orange/80 to-transparent" />
       <div className="orb left-[-4rem] top-8 h-64 w-64 bg-royal/40" />
       <div className="orb right-[-3rem] bottom-0 h-72 w-72 bg-orange/20" />
@@ -34,7 +34,7 @@ export function SiteFooter({
         <div className="grid gap-10 lg:grid-cols-[1.35fr_0.85fr_0.85fr_0.9fr]">
           <div>
             <div className="flex items-center gap-3">
-              <img src={logo} alt="" className="h-12 w-12 rounded-2xl bg-white object-cover p-1" />
+              <img src={logo} alt="" className="h-16 w-16 rounded-2xl bg-white object-cover p-1 sm:h-20 sm:w-20" />
               <div>
                 <p className="text-2xl font-semibold leading-none">{footer.name}</p>
                 <p className="mt-1 text-sm text-orange">{footer.tagline}</p>

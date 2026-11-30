@@ -3,24 +3,24 @@
 
 :root {
   color-scheme: light;
-  --background: #f7f4fb;
-  --foreground: #1a0630;
+  --background: #eaf6fc;
+  --foreground: #0b2c5a;
 }
 
 @theme inline {
-  --color-royal: #6b21a8;
-  --color-navy: #1a0630;
-  --color-plum: #2b0b45;
-  --color-grape: #3d1058;
-  --color-blush: #ffd4a8;
-  --color-hot: #ff8a00;
-  --color-orange: #ff8a00;
-  --color-ice: #f7f4fb;
+  --color-royal: #1ba3e0;
+  --color-navy: #0b2c5a;
+  --color-plum: #0b2c5a;
+  --color-grape: #163e73;
+  --color-blush: #fde8e8;
+  --color-hot: #d61f26;
+  --color-orange: #d61f26;
+  --color-ice: #eaf6fc;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
-  --shadow-card: 0 24px 60px -32px rgba(43, 11, 69, 0.38);
+  --shadow-card: 0 24px 60px -32px rgba(11, 44, 90, 0.28);
 }
 
 html {
@@ -29,9 +29,9 @@ html {
 
 body {
   background:
-    radial-gradient(circle at top right, rgba(255, 138, 0, 0.08), transparent 28%),
-    radial-gradient(circle at 8% 18%, rgba(107, 33, 168, 0.08), transparent 26%),
-    #f7f4fb;
+    radial-gradient(circle at top right, rgba(27, 163, 224, 0.16), transparent 28%),
+    radial-gradient(circle at 8% 18%, rgba(214, 31, 38, 0.06), transparent 26%),
+    #eaf6fc;
   color: var(--foreground);
   font-family: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
 }
@@ -45,7 +45,7 @@ h3,
 }
 
 ::selection {
-  background: #ff8a00;
+  background: #d61f26;
   color: white;
 }
 
@@ -68,9 +68,9 @@ h3,
 }
 
 .btn-primary {
-  background: #ff8a00;
+  background: #d61f26;
   color: white;
-  box-shadow: 0 12px 28px -12px rgba(255, 138, 0, 0.75);
+  box-shadow: 0 12px 28px -12px rgba(214, 31, 38, 0.65);
 }
 
 .btn-primary:hover {
@@ -80,18 +80,18 @@ h3,
 
 .btn-navy,
 .btn {
-  background: #2b0b45;
+  background: #0b2c5a;
   color: white;
 }
 
 .btn-ghost {
-  border: 1px solid #e6d9f2;
+  border: 1px solid #cfe4f2;
   background: white;
-  color: #2b0b45;
+  color: #0b2c5a;
 }
 
 .btn-ghost:hover {
-  background: #f7f4fb;
+  background: #eaf6fc;
 }
 
 .btn-outline {
@@ -105,7 +105,7 @@ h3,
 }
 
 .btn-danger {
-  background: #be123c;
+  background: #d61f26;
   color: white;
 }
 
@@ -120,7 +120,7 @@ h3,
 
 .card,
 .panel {
-  border: 1px solid rgba(43, 11, 69, 0.08);
+  border: 1px solid rgba(11, 44, 90, 0.08);
   background: white;
   box-shadow: var(--shadow-card);
 }
@@ -131,7 +131,7 @@ h3,
 }
 
 .card:hover {
-  box-shadow: 0 28px 70px -34px rgba(43, 11, 69, 0.42);
+  box-shadow: 0 28px 70px -34px rgba(11, 44, 90, 0.32);
 }
 
 .portrait-photo {
@@ -151,17 +151,17 @@ h3,
   margin-top: 0.35rem;
   display: block;
   width: 100%;
-  border: 1px solid #e4d7ef;
+  border: 1px solid #c5dff0;
   border-radius: 0.7rem;
   background: #fff;
   padding: 0.7rem 0.85rem;
-  color: #1a0630;
+  color: #0b2c5a;
   outline: none;
 }
 
 .field:focus {
-  border-color: #ff8a00;
-  box-shadow: 0 0 0 4px rgba(255, 138, 0, 0.16);
+  border-color: #1ba3e0;
+  box-shadow: 0 0 0 4px rgba(27, 163, 224, 0.18);
 }
 
 .field-compact {
@@ -174,14 +174,14 @@ h3,
   display: block;
   font-size: 0.8rem;
   font-weight: 600;
-  color: #4c3a63;
+  color: #3d5a73;
 }
 
 .chip {
   display: inline-flex;
   align-items: center;
   border-radius: 9999px;
-  border: 1px solid #e6d9f2;
+  border: 1px solid #cfe4f2;
   background: white;
   padding: 0.4rem 0.85rem;
   font-size: 0.8rem;
@@ -189,11 +189,11 @@ h3,
 }
 
 .accent-word {
-  color: #ff8a00;
+  color: #d61f26;
 }
 
 .accent-line {
-  background-image: linear-gradient(#ff8a00, #ff8a00);
+  background-image: linear-gradient(#d61f26, #d61f26);
   background-position: 0 92%;
   background-repeat: no-repeat;
   background-size: 100% 0.18em;
@@ -201,9 +201,9 @@ h3,
 
 .hero-mesh {
   background:
-    radial-gradient(ellipse 80% 70% at 78% 42%, rgba(255, 138, 0, 0.22), transparent 52%),
-    radial-gradient(ellipse 55% 50% at 18% 80%, rgba(138, 43, 226, 0.35), transparent 55%),
-    linear-gradient(118deg, #1a0630 0%, #2b0b45 38%, #4a1268 72%, #2b0b45 100%);
+    radial-gradient(ellipse 80% 70% at 78% 42%, rgba(27, 163, 224, 0.35), transparent 52%),
+    radial-gradient(ellipse 55% 50% at 18% 80%, rgba(214, 31, 38, 0.18), transparent 55%),
+    linear-gradient(118deg, #061e42 0%, #0b2c5a 38%, #163e73 72%, #0b2c5a 100%);
 }
 
 .orb {

@@ -1,4 +1,5 @@
 import { BoundForm, Field, RunButton } from "@/components/forms";
+import { TopperPdfFrame } from "@/components/site/TopperPdfFrame";
 import { Empty } from "@/components/ui";
 import { getTopperPdfs } from "@/lib/content";
 import { deleteTopperPdf, saveTopperPdf } from "@/server/content-actions";
@@ -32,7 +33,7 @@ export default async function ToppersAdmin() {
               </div>
               <RunButton label="Remove" danger confirm="Remove this toppers PDF from the website?" run={deleteTopperPdf.bind(null, item.id)} />
             </div>
-            <iframe src={`${item.path}#view=FitH`} title={item.title} className="h-80 w-full rounded-2xl border-0 bg-ice" />
+            <TopperPdfFrame title={item.title} path={item.path} />
           </article>
         ))}
         {!pdfs.length ? <Empty title="No toppers PDF yet" text="Upload a PDF above. Visitors will see it on the homepage under Shining stars of Vinayak." /> : null}
